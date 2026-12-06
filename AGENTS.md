@@ -1,13 +1,27 @@
-# AGENTS.md — CAPITAL-AI CADS
+# AGENTS.md — CAPITAL-AI CAIDS
 
 - Produktentwicklung: PRODUCT; Security/Compliance/Evidence: TRUST.
 - TRUST-Branches: `capital-ai-trust/...`.
 - PR-Titel: `[CAPITAL-AI-TRUST] ...`.
 - PR-Texte Deutsch.
 - Fail-closed: Tests sind keine automatische Lizenz-, Security-, Production- oder Marketplace-Freigabe.
-- Kein Merge ohne Human/Owner-Review.
 - Keine Secrets oder fremden CAPITAL-AI-Domänen übernehmen.
 - Keine NATS/Go- oder andere Vergleichsbenchmark-Aussage ohne neue reproduzierbare Evidence.
+
+## Delegierte Agenten-Merge-Regel — CAIDS
+
+Owner-Auftrag 2026-12-06: Die bisherige generelle Human/Owner-Review-Pflicht wird nach Inkrafttreten dieses Änderungssatzes durch eine delegierte, evidenzgebundene Merge-Regel entsprechend CAPITAL-AI SOLO_MAINTAINER_FLOW@2 ersetzt. Die lokale AGENTS.md bleibt maßgeblich; fremde Repository-Rechte und Required Checks werden nicht übernommen.
+
+- Chat-Agenten dürfen im ausdrücklich autorisierten Scope mergen, sofern tatsächliche Runtime-Rechte, geltendes Recht, aktive Rulesets, Branch-Schutz und alle anwendbaren Reviews/Checks dies zulassen.
+- Aktuellen Main-/Head-SHA, Diff, Akzeptanzkriterien und relevante positive/negative Tests prüfen. Bestehende CADS Standalone Acceptance (historischer Workflowname) und anwendbare Security-/Quality-Checks müssen am tatsächlichen Head erfolgreich sein. Fehlende, laufende, fehlgeschlagene oder ungeklärt übersprungene relevante Checks sperren den Merge. Keine neuen Gates durch Interpretation.
+- Konfliktfreiheit, erforderliche Main-Aktualität und verbindliche Review-Threads prüfen. Zulässige Merge-Methode mit expected_head_sha verwenden, anschließend Main rücklesen.
+- Kritische Auth-, Tenant-, Secret-, Supply-Chain-, Lizenz-, Datenschutz-, Providerrechte- oder Kostenrisiken müssen im betroffenen Wirkpfad geklärt sein. NOT_PROVEN ist kein PASS. Nicht mergekritische Lücken als FOLLOW_UP dokumentieren.
+- Evidence kompakt im vorhandenen PR: Base/Head, Risiko, Test- und Check-Referenzen, Restgrenzen, Rollback. Gültige Nachweise wiederverwenden. Höchstens zwei unterschiedliche Reparaturversuche. Owner nur bei tatsächlich erforderlicher Entscheidung oder fehlender Berechtigung einbinden.
+- Diese Delegation gilt erst nach wirksamer Integration in Main; sie autorisiert nicht rückwirkend ihren eigenen Merge. Keine Ruleset-Umgehung, keine automatische Veröffentlichung, keine Zahlung oder Provideränderung.
+
+## Produkt- und Exportgrenze
+
+CAIDS (SvenKulessa/CAIDS, bisher CADS) ist ein eigenständiges Marketplace-Produkt des CAPITAL-AI-Universums. Fachliche Weiterentwicklung erfolgt in den bestehenden CAPITAL-AI-Domains; dieses Repository dient dem kontrollierten Export und der Standalone-Abnahme versionierter Produktupdates. Kein separates ChatGPT-Projekt oder zweiter Orchestrator erforderlich. Änderungen an Produktcode aus dem verifizierten CAPITAL-AI-Quellstand mit dem vorhandenen Export-/Provenance-Vertrag und regulären PRs übernehmen; lokale Governance und notwendige Standalone-Anpassungen bleiben zulässig. Keine ungeprüfte Synchronisierung, keine Übernahme fremder Secrets, keine automatische Marketplace-Veröffentlichung. Bestehende technische CADS-Bezeichner bleiben bis zu einem separat geprüften kompatiblen Rename unverändert.
 
 ## HOLD/BLOCKED aktiv auflösen — SOLO2_HOLD_RESOLUTION@1
 
